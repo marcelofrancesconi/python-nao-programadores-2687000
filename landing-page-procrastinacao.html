@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como Vencer a Procrastinação - Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --amber-50: #fff8e6;
+            --amber-100: #ffe7b3;
+            --amber-200: #ffd180;
+            --amber-300: #ffb74d;
+            --amber-400: #ffa000;
+            --amber-500: #ff8f00;
+            --amber-600: #ff6f00;
+            --gray-900: #1f1f1f;
+            --gray-700: #3b3b3b;
+            --gray-600: #555555;
+            --gray-500: #6b6b6b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, var(--amber-50), #ffffff);
+            color: var(--gray-900);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: linear-gradient(135deg, var(--amber-300), var(--amber-500));
+            color: var(--gray-900);
+            box-shadow: 0 10px 30px rgba(255, 143, 0, 0.35);
+        }
+
+        .btn:hover,
+        .btn:focus {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(255, 111, 0, 0.45);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(31, 31, 31, 0.05);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .brand {
+            font-family: "Source Serif 4", serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--amber-600);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 0.2rem;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.4rem;
+            width: 100%;
+            height: 2px;
+            background: var(--amber-400);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a:focus::after {
+            transform: scaleX(1);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 3rem;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-content {
+            animation: fadeSlideUp 0.8s ease both;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 143, 0, 0.12);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--amber-600);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-family: "Source Serif 4", serif;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 4vw, 3.6rem);
+            margin: 1.2rem 0;
+            color: var(--gray-900);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-cta span {
+            font-weight: 600;
+            color: var(--amber-600);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image::before {
+            content: "";
+            position: absolute;
+            inset: 10% 5% 5% 10%;
+            background: linear-gradient(135deg, rgba(255, 224, 178, 0.7), rgba(255, 183, 77, 0.6));
+            filter: blur(50px);
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .book-cover {
+            position: relative;
+            z-index: 1;
+            width: min(350px, 100%);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(31, 31, 31, 0.25);
+            border: 6px solid var(--white);
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: "Source Serif 4", serif;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .chapters {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chapter-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(31, 31, 31, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--amber-300);
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 45px rgba(31, 31, 31, 0.12);
+        }
+
+        .chapter-number {
+            display: inline-block;
+            font-weight: 600;
+            color: var(--amber-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .chapter-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .chapter-description {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .author {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.16), rgba(255, 224, 130, 0.16));
+        }
+
+        .author-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .author-photo {
+            width: min(320px, 80%);
+            border-radius: 50%;
+            box-shadow: 0 25px 45px rgba(255, 143, 0, 0.35);
+            border: 6px solid rgba(255, 255, 255, 0.8);
+            justify-self: center;
+        }
+
+        .author-text h3 {
+            font-family: "Source Serif 4", serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-text p {
+            color: var(--gray-700);
+            line-height: 1.8;
+        }
+
+        .testimonials {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            position: relative;
+            padding: 2.2rem 2rem;
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 20px 40px rgba(31, 31, 31, 0.1);
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: "\201C";
+            position: absolute;
+            top: -1.2rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: rgba(255, 160, 0, 0.25);
+        }
+
+        .testimonial-card p {
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--amber-600);
+        }
+
+        .pricing {
+            background: linear-gradient(120deg, rgba(255, 224, 178, 0.6), rgba(255, 204, 128, 0.6));
+            text-align: center;
+        }
+
+        .price-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: 0 25px 45px rgba(31, 31, 31, 0.15);
+            max-width: 420px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--amber-600);
+            font-family: "Source Serif 4", serif;
+        }
+
+        .price-note {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .newsletter {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .newsletter input {
+            padding: 1rem 1.2rem;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 160, 0, 0.4);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .newsletter input:focus {
+            border-color: var(--amber-500);
+            box-shadow: 0 0 0 4px rgba(255, 160, 0, 0.15);
+        }
+
+        footer {
+            background: var(--gray-900);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 2.5rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-content h4 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--amber-200);
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .footer-contact span {
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.9;
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-image::before {
+                inset: 15% 0 5% 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                position: static;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 3rem 1.2rem;
+            }
+
+            .price {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="#hero" class="brand">Protagonize-se</a>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#visualizacao">Visualização</a></li>
+                    <li><a href="#autor">Autor</a></li>
+                    <li><a href="#avaliacoes">Avaliações</a></li>
+                </ul>
+            </nav>
+            <a class="btn" href="#comprar">Comprar Agora</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <span class="hero-tag">Novo lançamento exclusivo</span>
+                <h1>Como Vencer a Procrastinação</h1>
+                <p>Descubra um método comprovado para transformar suas ideias em ações concretas. Este guia prático oferece ferramentas, exercícios e estudos de caso para você parar de adiar e começar a construir a vida que sempre imaginou.</p>
+                <div class="hero-cta">
+                    <a class="btn" href="#comprar">Comprar Agora</a>
+                    <span>Edição digital por apenas R$ 11,99</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img class="book-cover floating" src="https://images.unsplash.com/photo-1491841651911-c44c30c34548?auto=format&fit=crop&w=500&q=80" alt="Capa do livro Como Vencer a Procrastinação" />
+            </div>
+        </section>
+
+        <section id="sobre">
+            <h2 class="section-title">O guia definitivo para agir hoje</h2>
+            <p class="section-subtitle">Este livro reúne anos de pesquisa em produtividade, neurociência e hábitos comportamentais para que você possa destravar sua energia criativa, priorizar o que importa e atingir resultados extraordinários sem se sentir sobrecarregado.</p>
+            <div class="chapters">
+                <article class="chapter-card">
+                    <span class="chapter-number">Capítulo 1</span>
+                    <h3 class="chapter-title">Decodificando a procrastinação</h3>
+                    <p class="chapter-description">Entenda os gatilhos mentais que te paralisam e aprenda como reprogramar sua mente para agir com clareza e propósito.</p>
+                </article>
+                <article class="chapter-card">
+                    <span class="chapter-number">Capítulo 2</span>
+                    <h3 class="chapter-title">Planejamento que funciona</h3>
+                    <p class="chapter-description">Construa uma rotina flexível com técnicas de foco progressivo, mapas de metas e rituais de preparação.</p>
+                </article>
+                <article class="chapter-card">
+                    <span class="chapter-number">Capítulo 3</span>
+                    <h3 class="chapter-title">Ferramentas para manter o ritmo</h3>
+                    <p class="chapter-description">Explore checklists inteligentes, ciclos de energia e hacks de produtividade para sustentar o movimento diário.</p>
+                </article>
+                <article class="chapter-card">
+                    <span class="chapter-number">Capítulo 4</span>
+                    <h3 class="chapter-title">Vitórias que multiplicam</h3>
+                    <p class="chapter-description">Celebre pequenas conquistas e aprenda a transformar cada ação em motivação para a próxima etapa.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="visualizacao">
+            <h2 class="section-title">Visualize o conteúdo por dentro</h2>
+            <p class="section-subtitle">Baixe um capítulo gratuito e explore o sumário detalhado com os exercícios que já ajudaram mais de 12 mil leitores a vencer a procrastinação.</p>
+            <div class="chapters">
+                <article class="chapter-card">
+                    <h3 class="chapter-title">Sumário completo</h3>
+                    <p class="chapter-description">Veja as 184 páginas divididas em 4 módulos e mais de 30 ferramentas práticas.</p>
+                    <a class="btn" href="#comprar" style="margin-top: 1rem;">Baixar prévia</a>
+                </article>
+                <article class="chapter-card">
+                    <h3 class="chapter-title">Planilha de foco semanal</h3>
+                    <p class="chapter-description">Receba uma planilha interativa para organizar tarefas, objetivos e recompensas.</p>
+                    <a class="btn" href="#comprar" style="margin-top: 1rem;">Ver amostra</a>
+                </article>
+                <article class="chapter-card">
+                    <h3 class="chapter-title">Checklist anti-procrastinação</h3>
+                    <p class="chapter-description">Aplicação diária de 7 passos para travar menos e executar mais em menos tempo.</p>
+                    <a class="btn" href="#comprar" style="margin-top: 1rem;">Acessar agora</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="author" id="autor">
+            <div class="author-content">
+                <img class="author-photo floating" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80" alt="Foto da autora Laura Martins" />
+                <div class="author-text">
+                    <h3>Laura Martins</h3>
+                    <p>Especialista em produtividade emocional, Laura ajuda profissionais e empreendedores a criarem sistemas de trabalho inteligentes há mais de 12 anos. Coach certificada, pesquisadora de neurociência comportamental e palestrante, ela já orientou equipes de grandes empresas e viu seus métodos multiplicarem resultados em tempo recorde.</p>
+                    <p>Seu objetivo com <em>Como Vencer a Procrastinação</em> é tornar a mudança acessível, aplicável e transformadora mesmo para quem acredita que “já tentou de tudo”.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="avaliacoes">
+            <h2 class="section-title">Leitores que já transformaram suas rotinas</h2>
+            <p class="section-subtitle">Veja o que profissionais, estudantes e empreendedores dizem após aplicar as estratégias do livro.</p>
+            <div class="testimonials">
+                <article class="testimonial-card">
+                    <p>“Comecei aplicando os micro compromissos e em duas semanas minha lista de tarefas não é mais um pesadelo. Fechei dois projetos que adiava há meses!”</p>
+                    <span class="testimonial-author">Mariana Souza — Gestora de Projetos</span>
+                </article>
+                <article class="testimonial-card">
+                    <p>“Os exercícios são práticos e rápidos. Ler o capítulo sobre gestão de energia mudou a forma como planejo meus estudos para concursos.”</p>
+                    <span class="testimonial-author">Rafael Costa — Concurseiro</span>
+                </article>
+                <article class="testimonial-card">
+                    <p>“Já li vários livros sobre produtividade, mas este foi o primeiro que me deu passos claros e ferramentas prontas para usar no dia seguinte.”</p>
+                    <span class="testimonial-author">Juliana Dias — Empreendedora</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="pricing" id="comprar">
+            <h2 class="section-title">Invista em sua ação por apenas R$ 11,99</h2>
+            <p class="section-subtitle">Aproveite o preço especial de lançamento e comece a aplicar hoje mesmo as técnicas para construir uma rotina produtiva e leve.</p>
+            <div class="price-box">
+                <span class="price">R$ 11,99</span>
+                <p class="price-note">E-book completo + planilha de foco semanal + checklist anti-procrastinação</p>
+                <a class="btn" href="#newsletter">Finalizar compra</a>
+                <p class="price-note">Pagamento seguro em 2 minutos. Acesso imediato via e-mail.</p>
+            </div>
+        </section>
+
+        <section id="newsletter">
+            <div class="newsletter">
+                <h2 class="section-title">Receba dicas exclusivas no seu e-mail</h2>
+                <p class="section-subtitle">Inscreva-se para receber conteúdos semanais, templates extras e convites para eventos ao vivo com a autora.</p>
+                <form class="newsletter-form">
+                    <input type="text" name="nome" placeholder="Seu nome" required />
+                    <input type="email" name="email" placeholder="Seu melhor e-mail" required />
+                    <button type="submit" class="btn">Quero me inscrever</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Protagonize-se</h4>
+                <p>Treinamentos, livros e cursos para você assumir o protagonismo da própria história.</p>
+            </div>
+            <div>
+                <h4>Links úteis</h4>
+                <div class="footer-links">
+                    <a href="#sobre">Sobre o livro</a>
+                    <a href="#visualizacao">Capítulos</a>
+                    <a href="#autor">Autor</a>
+                    <a href="#comprar">Comprar</a>
+                </div>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <div class="footer-contact">
+                    <span>📧 contato@protagonize-se.com</span>
+                    <span>📞 (11) 4000-2024</span>
+                    <span>📍 São Paulo - SP</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2024 Protagonize-se. Todos os direitos reservados.</div>
+    </footer>
+</body>
+</html>
